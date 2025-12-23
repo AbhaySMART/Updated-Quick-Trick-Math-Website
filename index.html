@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Quick Trick Math</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">QTM</div>
+      <div>
+        <div class="brand-title">Quick Trick Math</div>
+        <div class="brand-sub">Fast • Fun • Next-level mental math</div>
+      </div>
+    </div>
+
+    <div class="top-actions">
+      <button class="btn ghost" id="themeToggle" aria-pressed="false" type="button">Theme</button>
+      <button class="btn ghost" id="soundToggle" aria-pressed="true" type="button">
+        Sound: <span class="toggle-text">On</span>
+      </button>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="home" type="button">Home</button>
+    <button class="tab" data-tab="tricks" type="button">Trick Library</button>
+    <button class="tab" data-tab="quiz" type="button">Practice Quiz</button>
+    <button class="tab" data-tab="progress" type="button">Progress</button>
+    <button class="tab" data-tab="badges" type="button">Badges</button>
+  </nav>
+
+  <main class="wrap">
+    <!-- HOME -->
+    <section class="panel active" id="tab-home">
+      <div class="homeHero card">
+        <div class="homeLeft">
+          <h1 class="headline">Master mental math with Quick Tricks ⚡</h1>
+          <p class="muted">
+            Learn fast shortcuts, practice with smart quizzes, and build a personalized report that updates only after you answer real questions.
+          </p>
+
+          <div class="homeActions">
+            <button class="btn" id="goTricks" type="button">Go to Trick Library</button>
+            <button class="btn yellow" id="goQuiz" type="button">Start Practice Quiz</button>
+          </div>
+
+          <div class="statRow">
+            <div class="miniStat">
+              <div class="miniLabel">Level</div>
+              <div class="miniValue" id="profileLevel">1</div>
+            </div>
+            <div class="miniStat">
+              <div class="miniLabel">Title</div>
+              <div class="miniValue" id="profileTitle">Math Rookie</div>
+            </div>
+            <div class="miniStat">
+              <div class="miniLabel">XP</div>
+              <div class="miniValue" id="profileXP">0</div>
+            </div>
+            <div class="miniStat">
+              <div class="miniLabel">Streak</div>
+              <div class="miniValue" id="profileStreak">0</div>
+            </div>
+          </div>
+
+          <div class="callout">
+            <div class="callout-title">How the report works</div>
+            <div class="muted">
+              Your progress starts at <b>0/0</b>. After you practice, Quick Trick Math builds a personalized report automatically.
+            </div>
+          </div>
+
+          <!-- ✅ NEW: Fill the blank space with an About + visuals section -->
+          <section class="aboutBlock">
+            <div class="aboutHead">
+              <div class="aboutBadge">ABOUT</div>
+              <h2 class="sectionTitle" style="margin:0;">What is Quick Trick Math?</h2>
+            </div>
+
+            <p class="muted aboutText">
+              Quick Trick Math is a practice-first mental math platform where you learn real shortcuts (“tricks”) and immediately
+              train them using a smart quiz generator. As you answer questions, your progress report updates automatically —
+              showing what you’re strong at, what needs work, and which tricks to learn next.
+            </p>
+
+            <div class="aboutTiles">
+              <div class="aboutTile">
+                <div class="aboutIcon">🧠</div>
+                <div class="aboutTitle">Learn faster</div>
+                <div class="muted">Short, clear trick cards that stick.</div>
+              </div>
+              <div class="aboutTile">
+                <div class="aboutIcon">🎯</div>
+                <div class="aboutTitle">Practice smarter</div>
+                <div class="muted">Topic + difficulty + timer options.</div>
+              </div>
+              <div class="aboutTile">
+                <div class="aboutIcon">📈</div>
+                <div class="aboutTitle">Grow with data</div>
+                <div class="muted">Personal report builds after practice.</div>
+              </div>
+            </div>
+
+            <div class="howRow">
+              <div class="howStep">
+                <span class="howDot">1</span>
+                <div>
+                  <div class="howTitle">Pick a topic</div>
+                  <div class="muted">Multiplication, percent, squares…</div>
+                </div>
+              </div>
+              <div class="howStep">
+                <span class="howDot">2</span>
+                <div>
+                  <div class="howTitle">Answer questions</div>
+                  <div class="muted">Use hints or timer if you want.</div>
+                </div>
+              </div>
+              <div class="howStep">
+                <span class="howDot">3</span>
+                <div>
+                  <div class="howTitle">Get recommendations</div>
+                  <div class="muted">Your next best trick shows up.</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="chipRow">
+              <span class="chip">✅ Instant feedback</span>
+              <span class="chip">🔒 Locked tricks (levels)</span>
+              <span class="chip">🏅 Badges + streaks</span>
+              <span class="chip">📚 Searchable library</span>
+              <span class="chip">📊 Mastery tracker</span>
+            </div>
+          </section>
+          <!-- ✅ END NEW SECTION -->
+
+        </div>
+
+        <div class="homeRight">
+          <div class="featureGrid">
+            <div class="featureCard">
+              <div class="featureIcon">📚</div>
+              <div class="featureTitle">Trick Library</div>
+              <div class="muted">Search + filters + learn cards.</div>
+              <button class="btn tiny ghost" id="homeOpenTricks" type="button">Open</button>
+            </div>
+
+            <div class="featureCard">
+              <div class="featureIcon">🎯</div>
+              <div class="featureTitle">Quiz Generator</div>
+              <div class="muted">Topic dropdown + start screen.</div>
+              <button class="btn tiny ghost" id="homeOpenQuiz" type="button">Open</button>
+            </div>
+
+            <div class="featureCard">
+              <div class="featureIcon">🔥</div>
+              <div class="featureTitle">Warm-up (3Q)</div>
+              <div class="muted">Fast report builder.</div>
+              <button class="btn tiny yellow" id="startWarmupHome" type="button">Start</button>
+            </div>
+
+            <div class="featureCard">
+              <div class="featureIcon">📊</div>
+              <div class="featureTitle">Progress</div>
+              <div class="muted">Mastery + recommendations.</div>
+              <button class="btn tiny ghost" id="homeOpenProgress" type="button">Open</button>
+            </div>
+          </div>
+
+          <div class="card skillCard">
+            <h2 class="sectionTitle">Skill Tree</h2>
+            <div class="muted">Click any unlocked trick to learn it.</div>
+            <div id="skillTree" class="skillTree"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRICKS -->
+    <section class="panel" id="tab-tricks">
+      <div class="panel-head">
+        <h2 class="sectionTitle">Trick Library</h2>
+        <p class="muted">Search + filter tricks. Click Learn/Review to open the trick card.</p>
+      </div>
+
+      <div class="controls card controlsCard">
+        <div class="control">
+          <label for="trickSearch">Search</label>
+          <div class="control-row">
+            <input id="trickSearch" type="text" placeholder="Try: square, percent, near 100..." />
+            <button class="btn tiny" id="trickSearchBtn" type="button">Search</button>
+          </div>
+        </div>
+
+        <div class="control">
+          <label for="filterCategory">Category</label>
+          <select id="filterCategory"></select>
+        </div>
+
+        <div class="control">
+          <label for="filterDifficulty">Difficulty</label>
+          <select id="filterDifficulty"></select>
+        </div>
+
+        <div class="control">
+          <label for="sortLearned">Sort (Learned)</label>
+          <select id="sortLearned">
+            <option value="none" selected>None</option>
+            <option value="learnedFirst">Learned first</option>
+            <option value="unlearnedFirst">Not learned first</option>
+          </select>
+        </div>
+
+        <div class="control">
+          <label for="sortLocked">Sort (Locked)</label>
+          <select id="sortLocked">
+            <option value="none" selected>None</option>
+            <option value="unlockedFirst">Unlocked first</option>
+            <option value="lockedFirst">Locked first</option>
+          </select>
+        </div>
+
+        <div class="control right">
+          <label>&nbsp;</label>
+          <button class="btn ghost tiny" id="clearTrickFilters" type="button">Clear</button>
+        </div>
+      </div>
+
+      <div id="tricksGrid" class="cards"></div>
+
+      <dialog id="trickModal" class="modal">
+        <div class="modal-head">
+          <div>
+            <div class="modal-title" id="tmTitle">Trick</div>
+            <div class="muted" id="tmMeta"></div>
+          </div>
+          <button class="btn ghost tiny" data-tm-close type="button">Close</button>
+        </div>
+
+        <div class="modal-body">
+          <h3>Quick Method</h3>
+          <p id="tmQuick"></p>
+
+          <h3>Why it works</h3>
+          <p id="tmWhy" class="muted"></p>
+
+          <h3>Example</h3>
+          <p id="tmExample"></p>
+
+          <div class="modal-actions">
+            <button class="btn yellow" data-tm-done type="button">Mark Learned ✅</button>
+          </div>
+        </div>
+      </dialog>
+    </section>
+
+    <!-- QUIZ -->
+    <section class="panel" id="tab-quiz">
+      <div class="panel-head">
+        <h2 class="sectionTitle">Practice Quiz Generator</h2>
+        <p class="muted">Start screen → then questions. Your report builds after you practice.</p>
+      </div>
+
+      <div id="quizStart" class="card quizStart">
+        <div class="grid2">
+          <div>
+            <label for="qMode">Topic</label>
+            <select id="qMode"></select>
+          </div>
+
+          <div>
+            <label for="qDiff">Difficulty</label>
+            <select id="qDiff">
+              <option value="easy">Easy</option>
+              <option value="medium" selected>Medium</option>
+              <option value="hard">Hard</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="qCount">Questions</label>
+            <select id="qCount">
+              <option value="5">5</option>
+              <option value="10" selected>10</option>
+              <option value="15">15</option>
+              <option value="20">20</option>
+            </select>
+          </div>
+
+          <div>
+            <label>Timer</label>
+            <div class="toggleRow">
+              <button class="btn ghost tiny" id="timerToggle" aria-pressed="false" type="button">
+                Timer: <span class="toggle-text">Off</span>
+              </button>
+              <div id="timeWrap" class="hidden">
+                <select id="qTime">
+                  <option value="10">10s</option>
+                  <option value="15" selected>15s</option>
+                  <option value="20">20s</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="quizStartActions">
+          <button class="btn yellow" id="startQuiz" type="button">Start Quiz ▶</button>
+          <button class="btn ghost" id="tryDaily" type="button">Daily Challenge</button>
+          <button class="btn ghost" id="tryWeekly" type="button">Weekly Challenge</button>
+          <button class="btn ghost" id="startWarmup" type="button">Warm-up (3Q)</button>
+        </div>
+
+        <div class="muted" style="margin-top:10px;">
+          Tip: Use hints if stuck — but they reduce points slightly.
+        </div>
+      </div>
+
+      <div id="quizPlay" class="card hidden">
+        <div class="quizTop">
+          <div class="quizStats">
+            <div class="pill numFont">Score: <b id="score">0</b></div>
+            <div class="pill numFont">Streak: <b id="streak">0</b></div>
+            <div class="pill numFont">Q <b id="qIndex">1</b>/<b id="qTotal">10</b></div>
+            <div class="pill numFont" id="timePill">Time: <b id="timeLeft">—</b></div>
+          </div>
+
+          <div class="quizRight">
+            <div class="pill numFont">Max Streak: <b id="maxStreak">0</b></div>
+            <button class="btn ghost tiny" id="endQuiz" type="button">End</button>
+          </div>
+        </div>
+
+        <div class="progressTrack">
+          <div class="progressBar" id="progressBar"></div>
+        </div>
+
+        <div class="questionBox">
+          <div class="question numFont" id="questionText"></div>
+
+          <div class="answerRow">
+            <input id="answerInput" type="text" placeholder="Type answer…" autocomplete="off" />
+            <button class="btn" id="submitAnswer" type="button">Submit</button>
+            <button class="btn ghost" id="skip" type="button">Skip</button>
+          </div>
+
+          <div class="hintRow">
+            <button class="btn ghost tiny" id="hint1" type="button">Hint 1</button>
+            <button class="btn ghost tiny" id="hint2" type="button" disabled>Hint 2</button>
+            <button class="btn ghost tiny" id="hint3" type="button" disabled>Hint 3</button>
+          </div>
+
+          <div class="feedback" id="feedback"></div>
+        </div>
+      </div>
+
+      <div id="quizResults" class="card hidden">
+        <div class="resultsHead">
+          <h3 class="sectionTitle">Results</h3>
+          <div class="muted" id="resultsLine"></div>
+        </div>
+
+        <div class="resultsGrid">
+          <div class="resultStat numFont">Score <b id="finalScore">0</b></div>
+          <div class="resultStat numFont">Correct <b id="finalCorrect">0</b></div>
+          <div class="resultStat numFont">Skipped <b id="finalSkipped">0</b></div>
+        </div>
+
+        <div class="earned" id="earnedBadges"></div>
+
+        <div id="resultsRecs" class="card innerCard"></div>
+
+        <div class="shareCard">
+          <div class="shareTitle">Share Snapshot</div>
+          <div class="shareGrid">
+            <div class="pill numFont">Topic: <b id="shareSub">—</b></div>
+            <div class="pill numFont">Score: <b id="shareScore">0</b></div>
+            <div class="pill numFont">Accuracy: <b id="shareAcc">0%</b></div>
+            <div class="pill numFont">Max Streak: <b id="shareMaxStreak">0</b></div>
+          </div>
+          <button class="btn tiny" id="copyShare" type="button">Copy</button>
+        </div>
+
+        <div class="resultsActions">
+          <button class="btn yellow" id="playAgain" type="button">Play Again</button>
+          <button class="btn ghost" id="backToStart" type="button">Back</button>
+        </div>
+
+        <div class="card innerCard">
+          <h3>Review</h3>
+          <div id="reviewList" class="reviewList"></div>
+        </div>
+      </div>
+
+      <canvas id="confetti" class="confetti"></canvas>
+    </section>
+
+    <!-- PROGRESS -->
+    <section class="panel" id="tab-progress">
+      <div class="panel-head">
+        <h2 class="sectionTitle">Progress</h2>
+        <p class="muted">Starts at 0/0 — becomes personalized after you practice.</p>
+      </div>
+      <div id="dashboard" class="dashboard"></div>
+    </section>
+
+    <!-- BADGES -->
+    <section class="panel" id="tab-badges">
+      <div class="panel-head">
+        <h2 class="sectionTitle">Badges</h2>
+        <p class="muted">Earn badges for streaks, speed, perfect rounds, and consistency.</p>
+      </div>
+      <div id="badgeWall" class="badgeWall"></div>
+
+      <div class="card" style="margin-top:14px;">
+        <h3>Reset (for demo)</h3>
+        <p class="muted">If you want a clean demo, reset stats to 0/0.</p>
+        <button class="btn ghost tiny" id="resetAll" type="button">Reset All Data</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
